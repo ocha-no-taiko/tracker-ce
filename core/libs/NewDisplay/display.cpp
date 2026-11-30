@@ -1479,6 +1479,7 @@ void cDisplay::controlIdToString(uint8_t id, char* string)
         case controlIdQtrlScreen: strcpy(string, "qtrlScreen"); break;
         case controlIdQ4Screen: strcpy(string, "q4Screen"); break;
         case controlIdSotiScreen: strcpy(string, "sotiScreen"); break;
+        case controlIdVjScreen: strcpy(string, "vjScreen"); break;
         default: strcpy(string, "undefined"); break;
     }
 }

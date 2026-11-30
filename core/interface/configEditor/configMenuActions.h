@@ -47,5 +47,6 @@ void openDawControlAction();
 void openQtrlAction();
 void openQ4Action();
 void openSotiAction();
+void openVibeJamAction();
 
 #endif /* INTERFACE_CONFIGEDITOR_CONFIGMENUACTIONS_H_ */

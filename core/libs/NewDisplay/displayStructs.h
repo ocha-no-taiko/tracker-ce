@@ -156,6 +156,7 @@ typedef enum enControlId
     controlIdQtrlScreen,
     controlIdQ4Screen,
     controlIdSotiScreen,
+    controlIdVjScreen,
 
     /*
      *

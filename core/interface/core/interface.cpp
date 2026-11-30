@@ -13,6 +13,7 @@
 #include "qtrl/qtrl.h"
 #include "q4/q4.h"
 #include "soti/soti.h"
+#include "vibeJam/vibeJam.h"
 #include "fileBrowser/GlobalFileBrowser.h"
 #include "imageViewer/imageViewer.h"
 #include "instrumentEditor/instrumentEditor.h"
@@ -58,7 +59,7 @@ extern uint8_t isAudioOutMuted();
 //=======================================================================
 //=======================================================================
 
-const uint8_t Interface::modulesCount = 17;
+const uint8_t Interface::modulesCount = 18;
 const hModule Interface::modules[modulesCount] = {
     &projectEditor,    // 0
     &sampleImporter,   // 1
@@ -77,6 +78,7 @@ const hModule Interface::modules[modulesCount] = {
     &qtrl,              // 14
     &q4,                // 15
     &soti,              // 16
+    &vibeJam,           // 17
 };
 
 const uint8_t Interface::modulesButtonsCount = 11;
@@ -712,6 +714,15 @@ void interfaceEnvents(uint8_t event, void* param1, void* param2, void* param3)
             if (param1 != nullptr)
                 mtInterface.deactivateModule((hModule)param1);
             mtInterface.activateModule(&soti, 0);
+            break;
+        }
+        case eventActivateVibeJam:
+        {
+            if (mtInterface.onScreenModule == &vibeJam)
+                break;
+            if (param1 != nullptr)
+                mtInterface.deactivateModule((hModule)param1);
+            mtInterface.activateModule(&vibeJam, 0);
             break;
         }
         case eventToggleActiveModule:

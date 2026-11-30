@@ -1,0 +1,58 @@
+{
+  "controlChannel": 12,
+  "helloCc": 119,
+
+  "bindings": {
+    "Config": "config",
+    "Delete": "quit",
+    "Up": "scrollUp",
+    "Down": "scrollDown",
+    "Shift+Delete": "clear"
+  },
+  "screenButtons": [null, null, null, null, null, null, null, "quit"],
+  "sendButton": "Play",
+  "exitButton": "Config",
+
+  "labels": ["", "", "", "", "", "", "", "QUIT"],
+
+  "keyboard": {
+    "rows": [
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "BS", "BS"],
+      ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p", ";", ":"],
+      ["a", "s", "d", "f", "g", "h", "j", "k", "l", "-", "CAPS", "CAPS"],
+      ["z", "x", "c", "v", "b", "n", "m", ",", ".", "/", "SP", "SP"]
+    ],
+    "shiftRows": [
+      ["!", "\"", "#", "$", "%", "&", "'", "(", ")", "0", "BS", "BS"],
+      ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "+", "*"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L", "=", "CAPS", "CAPS"],
+      ["Z", "X", "C", "V", "B", "N", "M", "<", ">", "?", "SP", "SP"]
+    ],
+    "capsShowsShift": true,
+    "marked": [27, 30],
+    "ledKey": 3,
+    "ledMarked": 16,
+    "ledPressed": 31
+  },
+
+  "screen": {
+    "font": "/VibeJam.ptfont",
+    "title": "†mimizu",
+    "heading": "†Vibe-Jamming†",
+    "youName": "you",
+    "aiName": "m!m!z",
+    "waiting": "Waiting for tomoe-bridge...",
+    "busy": "m!m!z is listening...",
+    "quitAsk": "Press QUIT again to leave †Vibe-Jamming†",
+    "cancel": "Cancel",
+    "art": true,
+    "colors": {
+      "background": "#121212",
+      "text": "#FFFFFF",
+      "subText": "#9A9A9A",
+      "line": "#FFFFFF",
+      "select": "#FFFF00",
+      "quit": "#FF0000"
+    }
+  }
+}

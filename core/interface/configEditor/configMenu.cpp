@@ -264,6 +264,9 @@ cMenuItem melQ4(menuMidi, "Q-4", q4Desc, menuTypeItemActionButton, &q4Setup);
 const strItemTypeActionButton sotiSetup{ openSotiAction, nullptr };
 cMenuItem melSoti(menuMidi, "Synthesis of the Images", sotiDesc, menuTypeItemActionButton, &sotiSetup);
 
+const strItemTypeActionButton vibeJamSetup{ openVibeJamAction, nullptr };
+cMenuItem melVibeJam(menuMidi, "Vibe-Jamming", vibeJamDesc, menuTypeItemActionButton, &vibeJamSetup);
+
 //==================================================================================================================================================================
 // Firmware
 const strItemTypeActionButton updateFirmwareSetup{ firmwareUpgradeActivate, nullptr };

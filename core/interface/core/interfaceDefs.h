@@ -279,6 +279,7 @@ enum interfaceEvents
     eventActivateQtrl,
     eventActivateQ4,
     eventActivateSoti,
+    eventActivateVibeJam,
 
     interfaceEventsCount
 };

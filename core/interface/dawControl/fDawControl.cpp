@@ -15,6 +15,7 @@
 #include "qtrl/qtrl.h"
 #include "q4/q4.h"
 #include "soti/soti.h"
+#include "vibeJam/vibeJam.h"
 
 cDawControl dawControl;
 static cDawControl* DC = &dawControl;
@@ -65,7 +66,7 @@ constexpr uint8_t kSysExHeader[4] = { 0xF0, 0x7D, 0x50, 0x54 };
 // control screens: DAW Control and Q.T.R.L. (qtrl/qtrl.h).
 bool dawControlIsActive()
 {
-    return s_active || qtrlIsActive() || q4IsActive() || sotiIsActive();
+    return s_active || qtrlIsActive() || q4IsActive() || sotiIsActive() || vjIsActive();
 }
 
 void dawControlReceiveUsbMidi(uint8_t status, uint8_t channel, uint8_t data1, uint8_t data2)
@@ -83,6 +84,11 @@ void dawControlReceiveUsbMidi(uint8_t status, uint8_t channel, uint8_t data1, ui
     if (sotiIsActive())
     {
         sotiReceiveUsbMidi(status, channel, data1, data2);
+        return;
+    }
+    if (vjIsActive())
+    {
+        vjReceiveUsbMidi(status, channel, data1, data2);
         return;
     }
     if (channel != dawControlConfig.controlChannel)
@@ -113,6 +119,11 @@ void dawControlReceiveUsbSysEx(const uint8_t* data, uint16_t length, bool comple
     if (sotiIsActive())
     {
         sotiReceiveUsbSysEx(data, length, complete);
+        return;
+    }
+    if (vjIsActive())
+    {
+        vjReceiveUsbSysEx(data, length, complete);
         return;
     }
     for (uint16_t i = 0; i < length; i++)

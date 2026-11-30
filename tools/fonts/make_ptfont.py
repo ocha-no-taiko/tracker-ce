@@ -21,6 +21,8 @@ DAW Control screen draws UTF-8 "©" with it).
         sd-card/LiveTracker.ptfont
 
     # the font of the Q.T.R.L. screen (--layout qtrl, same arguments)
+    # the font of the Vibe-Jamming screen (--layout vj: as qtrl, with the
+    # dagger "\u2020" in character 127 instead of the copyright sign)
 
 File layout (see cDisplay::loadCustomFontFromSD in core/libs/NewDisplay/display.cpp):
     header  "PTFN", u16 version 1, u16 font count 5, 8 reserved bytes
@@ -76,6 +78,11 @@ QTRL_SLOTS = [
     {"name": "main bold", "bold": True, "advance": 8},
     {"name": "small bold", "bold": True, "advance": 6},
 ]
+
+# --layout vj: the font of the Vibe-Jamming screen (VibeJam.ptfont). The
+# QTRL slots, with a dagger in character 127 (the screen draws UTF-8 "\u2020"
+# with it; the art and the title "\u2020mimizu" need it).
+VJ_SLOTS = [dict(slot, char127="\u2020") for slot in QTRL_SLOTS]
 
 
 def load_builtin(file_name):
@@ -187,7 +194,8 @@ def build_daw_slot(slot, regular_path, bold_path):
     size = max(s for s in range(5, 60)
                if round(ImageFont.truetype(path, s).getlength("M")) <= advance)
     font = ImageFont.truetype(path, size)
-    chars = [chr(c) for c in range(32, 127)] + ["\u00a9"]
+    char127 = slot.get("char127", "\u00a9")
+    chars = [chr(c) for c in range(32, 127)] + [char127]
     cap = -font.getbbox("H", anchor="ls")[1]
     ascent = max(-font.getbbox(c, anchor="ls")[1] for c in chars)
     descent = max(font.getbbox(c, anchor="ls")[3] for c in chars)
@@ -202,7 +210,7 @@ def build_daw_slot(slot, regular_path, bold_path):
         widths[code] = advance
         glyphs[code] = render_glyph(font, chr(code), cell_w, cell_h, stride, baseline)
     widths[COPYRIGHT_CODE] = advance
-    glyphs[COPYRIGHT_CODE] = render_glyph(font, "\u00a9", cell_w, cell_h, stride, baseline)
+    glyphs[COPYRIGHT_CODE] = render_glyph(font, char127, cell_w, cell_h, stride, baseline)
 
     block = bytearray(widths)
     block += struct.pack("<5I", L4, stride, cell_w, cell_h, 0)
@@ -215,7 +223,7 @@ def build_daw_slot(slot, regular_path, bold_path):
 
 def write_preview(path, slots):
     sample = ["The quick brown fox jumps over the lazy dog 0123456789",
-              "Don't push, Track.  > help  Params: Mixer  ©2026"]
+              "Don't push, Track.  > help  Params: Mixer  \u00a92026 \u2020mimizu"]
     rows = []
     for cell_w, cell_h, stride, first, glyphs, widths in slots:
         for line in sample:
@@ -227,7 +235,7 @@ def write_preview(path, slots):
     for line, cell_w, cell_h, stride, glyphs, widths in rows:
         x = 10
         for ch in line:
-            code = COPYRIGHT_CODE if ch == "©" else ord(ch)
+            code = COPYRIGHT_CODE if ch in "\u00a9\u2020" else ord(ch)
             g = glyphs.get(code)
             if g:
                 for gy in range(cell_h):
@@ -247,11 +255,11 @@ def main():
     parser.add_argument("bold")
     parser.add_argument("output")
     parser.add_argument("--preview")
-    parser.add_argument("--layout", choices=["global", "daw", "qtrl"], default="global",
+    parser.add_argument("--layout", choices=["global", "daw", "qtrl", "vj"], default="global",
                         help="global: Roboto Mono cell sizes for the whole UI; "
                              "daw: the DAW Control screen font")
     args = parser.parse_args()
-    slots = {"daw": DAW_SLOTS, "qtrl": QTRL_SLOTS}.get(args.layout, SLOTS)
+    slots = {"daw": DAW_SLOTS, "qtrl": QTRL_SLOTS, "vj": VJ_SLOTS}.get(args.layout, SLOTS)
     build = build_slot if args.layout == "global" else build_daw_slot
 
     blocks = []

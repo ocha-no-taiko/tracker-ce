@@ -1064,6 +1064,11 @@ void openSotiAction()
     CE->eventFunct(eventActivateSoti, CE, nullptr, nullptr);
 }
 
+void openVibeJamAction()
+{
+    CE->eventFunct(eventActivateVibeJam, CE, nullptr, nullptr);
+}
+
 void openManual1Action()
 {
     uint8_t folderIndex = 0;
